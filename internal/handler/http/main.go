@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"github.com/TaskApi/internal/handler/task"
+	"github.com/TaskApi/internal/service"
 	"github.com/TaskApi/internal/store"
 )
 
@@ -16,10 +17,11 @@ const port string = ":3001"
 func Init() {
 	// tasks saved in memory
 	storeTask := &store.TaskStore{}
+	taskService := service.NewTaskService(storeTask)
 
 	http.HandleFunc("GET /health", health)
 
-	http.HandleFunc("GET /tasks", task.GetTaskHandler(storeTask))
+	http.HandleFunc("GET /tasks", task.GetTaskHandler(taskService))
 
 	http.HandleFunc("POST /tasks", task.PostTaskHandler(storeTask))
 

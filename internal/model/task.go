@@ -1,5 +1,10 @@
 package model
 
+import (
+	"encoding/json"
+	"fmt"
+)
+
 // Status Enum for the Task Status
 //
 // Pending = 0,
@@ -36,6 +41,27 @@ func (s Status) IsValid() bool {
 
 func (s Status) MarshalText() ([]byte, error) {
 	return []byte(s.String()), nil
+}
+
+func (s *Status) UnmarshalJSON(text []byte) error {
+	var value string
+	var status = map[string]Status{
+		"pending":  Pending,
+		"running":  Running,
+		"waiting":  Waiting,
+		"finished": Finished,
+	}
+
+	if err := json.Unmarshal(text, &value); err != nil {
+		return fmt.Errorf("task status unmarshal text: %w", err)
+	}
+
+	*s = status[value]
+	if !s.IsValid() {
+		return fmt.Errorf("task status invalid: %s", value)
+	}
+
+	return nil
 }
 
 type Task struct {

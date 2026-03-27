@@ -23,7 +23,7 @@ func Init() {
 
 	http.HandleFunc("GET /tasks", task.GetTaskHandler(taskService))
 
-	http.HandleFunc("POST /tasks", task.PostTaskHandler(storeTask))
+	http.HandleFunc("POST /tasks", task.CreateTaskHandler(taskService))
 
 	fmt.Printf(`Listening on port %s`, port)
 	//Listen to port

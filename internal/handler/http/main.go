@@ -7,16 +7,21 @@ import (
 	"net/http"
 
 	"github.com/TaskApi/internal/handler/task"
+	"github.com/TaskApi/internal/store"
 )
 
 const port string = ":3001"
 
 // Init starts the api
 func Init() {
+	// tasks saved in memory
+	storeTask := &store.TaskStore{}
 
 	http.HandleFunc("GET /health", health)
 
-	http.HandleFunc("GET /tasks", task.GetTaskHandler)
+	http.HandleFunc("GET /tasks", task.GetTaskHandler(storeTask))
+
+	http.HandleFunc("POST /tasks", task.PostTaskHandler(storeTask))
 
 	fmt.Printf(`Listening on port %s`, port)
 	//Listen to port

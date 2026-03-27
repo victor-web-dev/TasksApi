@@ -37,7 +37,7 @@ type HealthResponse struct {
 
 // health checks if the api service is running,
 // it should return a HealthResponse, or 500.
-func health(w http.ResponseWriter, r *http.Request) {
+func health(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
 	status := HealthResponse{Status: "OK"}

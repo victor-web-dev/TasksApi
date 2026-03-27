@@ -5,24 +5,25 @@ import (
 	"net/http"
 
 	"github.com/TaskApi/internal/model"
+	"github.com/TaskApi/internal/service"
 	"github.com/TaskApi/internal/store"
 )
 
-func GetTaskHandler(store *store.TaskStore) http.HandlerFunc {
+func GetTaskHandler(service *service.TaskService) http.HandlerFunc {
 	return func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 
 		var taskResponse []model.Task
-
-		if len(store.Tasks) == 0 {
-			taskResponse = make([]model.Task, 0)
-		} else {
-			taskResponse = store.Tasks
+		taskResponse, err := service.GetTasks()
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
 		}
 
 		w.WriteHeader(http.StatusOK)
 		if json.NewEncoder(w).Encode(taskResponse) != nil {
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+			return
 		}
 	}
 }

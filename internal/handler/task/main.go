@@ -6,7 +6,6 @@ import (
 
 	"github.com/TaskApi/internal/model"
 	"github.com/TaskApi/internal/service"
-	"github.com/TaskApi/internal/store"
 )
 
 func GetTaskHandler(service *service.TaskService) http.HandlerFunc {
@@ -28,7 +27,7 @@ func GetTaskHandler(service *service.TaskService) http.HandlerFunc {
 	}
 }
 
-func PostTaskHandler(store *store.TaskStore) http.HandlerFunc {
+func CreateTaskHandler(service *service.TaskService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 
@@ -43,12 +42,10 @@ func PostTaskHandler(store *store.TaskStore) http.HandlerFunc {
 			return
 		}
 
-		//guarantees that the ID number is correct
-		response.ID = uint64(len(store.Tasks) + 1)
-		store.Tasks = append(store.Tasks, response)
+		newTask := service.CreateTask(response)
 
 		w.WriteHeader(http.StatusCreated)
-		if json.NewEncoder(w).Encode(response) != nil {
+		if json.NewEncoder(w).Encode(newTask) != nil {
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			return
 		}

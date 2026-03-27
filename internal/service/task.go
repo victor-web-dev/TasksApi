@@ -14,8 +14,15 @@ func NewTaskService(store *store.TaskStore) *TaskService {
 	return &TaskService{store: store}
 }
 
-func (service *TaskService) CreateTask(task model.Task) (model.Task, error) {
-	return task, nil
+func (service *TaskService) CreateTask(task model.Task) model.Task {
+
+	newTask := task
+
+	//guarantees that the ID number is correct
+	newTask.ID = uint64(len(service.store.Tasks) + 1)
+	service.store.Tasks = append(service.store.Tasks, newTask)
+
+	return newTask
 }
 
 func (service *TaskService) GetTasks() ([]model.Task, error) {

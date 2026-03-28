@@ -38,7 +38,11 @@ func CreateTaskHandler(service *service.TaskService) http.HandlerFunc {
 			return
 		}
 
-		newTask := service.CreateTask(response)
+		newTask, err := service.CreateTask(response)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 
 		w.WriteHeader(http.StatusCreated)
 		if json.NewEncoder(w).Encode(newTask) != nil {

@@ -17,9 +17,9 @@ func NewTaskService(store *store.TaskStore) *TaskService {
 func (service *TaskService) CreateTask(task model.Task) model.Task {
 
 	newTask := task
-
+	service.store.NextID++
 	//guarantees that the ID number is correct
-	newTask.ID = uint64(len(service.store.Tasks) + 1)
+	newTask.ID = service.store.NextID
 	service.store.Tasks = append(service.store.Tasks, newTask)
 
 	return newTask

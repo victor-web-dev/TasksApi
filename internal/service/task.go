@@ -1,6 +1,8 @@
 package service
 
 import (
+	"errors"
+
 	"github.com/TaskApi/internal/model"
 	"github.com/TaskApi/internal/store"
 )
@@ -14,7 +16,11 @@ func NewTaskService(store *store.TaskStore) *TaskService {
 	return &TaskService{store: store}
 }
 
-func (service *TaskService) CreateTask(task model.Task) model.Task {
+func (service *TaskService) CreateTask(task model.Task) (model.Task, error) {
+
+	if !task.Status.IsValid() {
+		return model.Task{}, errors.New("invalid task status")
+	}
 
 	newTask := task
 	service.store.NextID++
@@ -22,13 +28,9 @@ func (service *TaskService) CreateTask(task model.Task) model.Task {
 	newTask.ID = service.store.NextID
 	service.store.Tasks = append(service.store.Tasks, newTask)
 
-	return newTask
+	return newTask, nil
 }
 
 func (service *TaskService) GetTasks() []model.Task {
-
-	if len(service.store.Tasks) == 0 {
-		service.store.Tasks = make([]model.Task, 0)
-	}
 	return service.store.Tasks
 }

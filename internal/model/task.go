@@ -3,6 +3,7 @@ package model
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // Status Enum for the Task Status
@@ -45,7 +46,7 @@ func (s Status) MarshalText() ([]byte, error) {
 
 func (s *Status) UnmarshalJSON(text []byte) error {
 	var value string
-	var status = map[string]Status{
+	var statusMap = map[string]Status{
 		"pending":  Pending,
 		"running":  Running,
 		"waiting":  Waiting,
@@ -56,10 +57,12 @@ func (s *Status) UnmarshalJSON(text []byte) error {
 		return fmt.Errorf("task status unmarshal text: %w", err)
 	}
 
-	*s = status[value]
-	if !s.IsValid() {
-		return fmt.Errorf("task status invalid: %s", value)
+	value = strings.ToLower(value)
+	status, ok := statusMap[value]
+	if !ok {
+		return fmt.Errorf("invalid status: %s", value)
 	}
+	*s = status
 
 	return nil
 }

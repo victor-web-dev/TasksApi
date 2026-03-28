@@ -25,10 +25,10 @@ func (service *TaskService) CreateTask(task model.Task) model.Task {
 	return newTask
 }
 
-func (service *TaskService) GetTasks() ([]model.Task, error) {
+func (service *TaskService) GetTasks() []model.Task {
 
 	if len(service.store.Tasks) == 0 {
 		service.store.Tasks = make([]model.Task, 0)
 	}
-	return service.store.Tasks, nil
+	return service.store.Tasks
 }

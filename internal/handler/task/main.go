@@ -13,11 +13,7 @@ func GetTaskHandler(service *service.TaskService) http.HandlerFunc {
 		w.Header().Set("Content-Type", "application/json")
 
 		var taskResponse []model.Task
-		taskResponse, err := service.GetTasks()
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
+		taskResponse = service.GetTasks()
 
 		w.WriteHeader(http.StatusOK)
 		if json.NewEncoder(w).Encode(taskResponse) != nil {

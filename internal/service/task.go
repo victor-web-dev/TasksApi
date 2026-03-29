@@ -17,6 +17,8 @@ func NewTaskService(store *store.TaskStore) *TaskService {
 }
 
 func (service *TaskService) CreateTask(task model.Task) (model.Task, error) {
+	service.store.Mu.Lock()
+	defer service.store.Mu.Unlock()
 
 	if !task.Status.IsValid() {
 		return model.Task{}, errors.New("invalid task status")
@@ -32,5 +34,8 @@ func (service *TaskService) CreateTask(task model.Task) (model.Task, error) {
 }
 
 func (service *TaskService) GetTasks() []model.Task {
+	service.store.Mu.Lock()
+	defer service.store.Mu.Unlock()
+
 	return service.store.Tasks
 }

@@ -8,7 +8,38 @@ import (
 
 // TaskStore tasks saved in memory
 type TaskStore struct {
-	Mu     sync.Mutex
-	Tasks  []model.Task
-	NextID uint64
+	mu     sync.Mutex
+	tasks  []model.Task
+	nextID uint64
+}
+
+// NewTaskStore returns *TaskStore with initialized values.
+func NewTaskStore() *TaskStore {
+	return &TaskStore{
+		tasks:  make([]model.Task, 0),
+		nextID: 0,
+	}
+}
+
+// AddTask save a new task and returns the task saved.
+func (s *TaskStore) AddTask(task model.Task) model.Task {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	s.nextID++
+	//guarantees that the ID number is correct
+	task.ID = s.nextID
+	s.tasks = append(s.tasks, task)
+	return task
+}
+
+// GetAllTasks returns a slice with all saved tasks, returns an empty slice if there's no tasks.
+func (s *TaskStore) GetAllTasks() []model.Task {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	copyTasks := make([]model.Task, len(s.tasks))
+	copy(copyTasks, s.tasks)
+
+	return copyTasks
 }

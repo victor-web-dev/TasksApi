@@ -43,3 +43,15 @@ func (s *TaskStore) GetAllTasks() []model.Task {
 
 	return copyTasks
 }
+
+func (s *TaskStore) GetTaskById(id uint64) (model.Task, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	for _, task := range s.tasks {
+		if task.ID == id {
+			return task, true
+		}
+	}
+	return model.Task{}, false
+}

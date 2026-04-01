@@ -71,3 +71,7 @@ type Task struct {
 	ID     uint64 `json:"id"`
 	Status Status `json:"status"`
 }
+
+type UpdateTaskRequest struct {
+	Status *Status `json:"status"`
+}

@@ -55,3 +55,21 @@ func (s *TaskStore) GetTaskById(id uint64) (model.Task, bool) {
 	}
 	return model.Task{}, false
 }
+
+func (s *TaskStore) UpdateTaskStatus(id uint64, newStatus model.UpdateTaskRequest) (model.Task, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	for i, task := range s.tasks {
+		if task.ID == id {
+			if newStatus.Status != nil {
+				task.Status = *newStatus.Status
+			}
+
+			s.tasks[i] = task
+			return task, true
+		}
+	}
+
+	return model.Task{}, false
+}

@@ -28,3 +28,11 @@ func (service *TaskService) CreateTask(task model.Task) (model.Task, error) {
 func (service *TaskService) GetTasks() []model.Task {
 	return service.store.GetAllTasks()
 }
+
+func (service *TaskService) GetTaskById(id uint64) (model.Task, error) {
+	value, ok := service.store.GetTaskById(id)
+	if !ok {
+		return model.Task{}, errors.New("task not found")
+	}
+	return value, nil
+}

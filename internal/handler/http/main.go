@@ -26,6 +26,8 @@ func Init() {
 
 	http.HandleFunc("POST /tasks", task.CreateTaskHandler(taskService))
 
+	http.HandleFunc("PATCH /tasks/{id}", task.UpdateTaskStatusHandler(taskService))
+
 	fmt.Printf(`Listening on port %s`, port)
 	//Listen to port
 	log.Fatal(http.ListenAndServe(port, nil))

@@ -22,6 +22,7 @@ func Init() {
 	http.HandleFunc("GET /health", health)
 
 	http.HandleFunc("GET /tasks", task.GetTaskHandler(taskService))
+	http.HandleFunc("GET /tasks/{id}", task.GetTaskByIdHandler(taskService))
 
 	http.HandleFunc("POST /tasks", task.CreateTaskHandler(taskService))
 

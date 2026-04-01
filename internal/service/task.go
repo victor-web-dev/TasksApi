@@ -36,3 +36,14 @@ func (service *TaskService) GetTaskById(id uint64) (model.Task, error) {
 	}
 	return value, nil
 }
+
+func (service *TaskService) UpdateTaskStatus(id uint64, newStatus model.UpdateTaskRequest) (model.Task, error) {
+	if newStatus.Status != nil && !newStatus.Status.IsValid() {
+		return model.Task{}, errors.New("invalid task status")
+	}
+	task, ok := service.store.UpdateTaskStatus(id, newStatus)
+	if !ok {
+		return model.Task{}, errors.New("task not found")
+	}
+	return task, nil
+}
